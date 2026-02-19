@@ -24,7 +24,7 @@ bool GameScene::initGame(int Level)
 
     auto playerStateMenu = PlayerStateMenu::create();
 
-    //ºóĞø»á¼ÓÈëÆäËûµÄÒ»Ğ©Ä£Ê½
+    //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ò»Ğ©Ä£Ê½
     switch (Level)
     {
     case(0):
@@ -39,6 +39,14 @@ bool GameScene::initGame(int Level)
     case(3):
         game = MapSeele::createGame();
         break;
+    default:
+        // irismood (4) and highmoon (5) don't exist, fallback to default
+        game = MapTest::createGame();
+        break;
+    }
+
+    if (game == nullptr) {
+        return false;
     }
 
     game->bindPlayerStateMenu(playerStateMenu);

@@ -36,7 +36,7 @@ if(XCODE)
 endif()
 
 if(NOT DEFINED BUILD_ENGINE_DONE) # to test Gun-Mayhem into root project
-    set(COCOS2DX_ROOT_PATH ${CMAKE_CURRENT_SOURCE_DIR}/Advanced-Language-Programming/cocos2d)
+    set(COCOS2DX_ROOT_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cocos2d)
     set(CMAKE_MODULE_PATH ${COCOS2DX_ROOT_PATH}/cmake/Modules/)
 
     include(CocosBuildSet)
@@ -48,15 +48,15 @@ set(GAME_SOURCE)
 set(GAME_HEADER)
 
 set(GAME_RES_FOLDER
-    "${CMAKE_CURRENT_SOURCE_DIR}/Advanced-Language-Programming/Resources"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Resources"
     )
 if(APPLE OR WINDOWS)
     cocos_mark_multi_resources(common_res_files RES_TO "Resources" FOLDERS ${GAME_RES_FOLDER})
 endif()
 
 # add cross-platforms source files and header files 
-file(GLOB_RECURSE GAME_SOURCE Advanced-Language-Programming/Classes/*.cpp)
-file(GLOB_RECURSE GAME_HEADER Advanced-Language-Programming/Classes/*.h)
+file(GLOB_RECURSE GAME_SOURCE Classes/*.cpp)
+file(GLOB_RECURSE GAME_HEADER Classes/*.h)
 
 
 if(ANDROID)
@@ -68,6 +68,7 @@ if(ANDROID)
 elseif(LINUX)
     list(APPEND GAME_SOURCE
          proj.linux/main.cpp
+         proj.linux/glibc_compat.cpp
          )
 elseif(WINDOWS)
     list(APPEND GAME_HEADER
@@ -124,11 +125,17 @@ else()
     target_link_libraries(${APP_NAME} -Wl,--whole-archive cpp_android_spec -Wl,--no-whole-archive)
 endif()
 
-target_link_libraries(${APP_NAME} cocos2d)
+target_link_libraries(${APP_NAME} cocos2d m)
 target_include_directories(${APP_NAME}
-        PRIVATE Advanced-Language-Programming/Classes
+        PRIVATE Classes
         PRIVATE ${COCOS2DX_ROOT_PATH}/cocos/audio/include/
 )
+
+# Fix for __powf_finite and __expf_finite undefined references on newer glibc
+if(LINUX)
+    # Add compatibility source file for removed glibc functions
+    list(APPEND GAME_SOURCE proj.linux/glibc_compat.cpp)
+endif()
 
 # mark app resources
 setup_cocos_app_config(${APP_NAME})

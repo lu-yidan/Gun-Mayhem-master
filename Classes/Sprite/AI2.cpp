@@ -40,14 +40,14 @@ void AI2::initBody()
     face_name = manager->player_face[this->getTag()];
     hat_name = manager->player_hat[this->getTag()];
 
-    //Í·ºÍÉíÌåºÍÃ±×Ó
+    //Í·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã±ï¿½ï¿½
     body = Body::CreateWithName(GameManager::Bodys[player_name]);
     organs.push_back(body);
     head = Head::CreateWithName(GameManager::Heads[player_name]);
     organs.push_back(head);
     hat = Hat::CreateWithName(GameManager::Hats[hat_name]);
     organs.push_back(hat);
-    //ËÄÖ«ºÍÁ³
+    //ï¿½ï¿½Ö«ï¿½ï¿½ï¿½ï¿½
     face = Face::CreateWithName(GameManager::Faces[face_name]);
     organs.push_back(face);
     hand1 = Hand::CreateWithName(GameManager::Hands[player_name]);
@@ -93,10 +93,16 @@ void AI2::initBody()
     hand2->GetGun(gun, false);
     gun->player = this;
 
-    playerName = Label::createWithTTF(manager->player_name[getTag()], "fonts/gill-sans-mt-condensed/Gill Sans MT Condensed Bold.TTF", 36);
-    playerName->setAnchorPoint(Vec2(0.5, 0.5));
-    playerName->setPosition(0, 140);
-    this->addChild(playerName, 1);
+    playerName = Label::createWithTTF(manager->player_name[getTag()], "fonts/gill-sans-mt-condensed/Gill Sans MT Condensed Bold.ttf", 36);
+    if (playerName == nullptr) {
+        // Fallback to arial if the font file is not found
+        playerName = Label::createWithTTF(manager->player_name[getTag()], "fonts/arial.ttf", 36);
+    }
+    if (playerName != nullptr) {
+        playerName->setAnchorPoint(Vec2(0.5, 0.5));
+        playerName->setPosition(0, 140);
+        this->addChild(playerName, 1);
+    }
 
     AIBase::initBody();
 }

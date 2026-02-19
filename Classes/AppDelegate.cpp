@@ -24,7 +24,7 @@
 
 #include "AppDelegate.h"
 #include "Scene/GameScene.h"
-#include "Scene/loading.h"
+#include "Scene/Loading.h"
 
 // #define USE_AUDIO_ENGINE 1
 

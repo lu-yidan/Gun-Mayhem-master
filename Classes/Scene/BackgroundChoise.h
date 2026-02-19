@@ -3,7 +3,7 @@
 
 #include "cocos2d.h"
 #include "Transition.h"
-#include "extensions\cocos-ext.h"
+#include "extensions/cocos-ext.h"
 #include "ui/CocosGUI.h"
 
 using namespace cocos2d;

@@ -32,4 +32,4 @@ DEPENDS+=' libssl-dev'
 DEPENDS+=' libgtk-3-dev'
 DEPENDS+=' binutils'
 
-sudo apt-get install --force-yes --yes $DEPENDS > /dev/null
+sudo apt-get install --yes $DEPENDS

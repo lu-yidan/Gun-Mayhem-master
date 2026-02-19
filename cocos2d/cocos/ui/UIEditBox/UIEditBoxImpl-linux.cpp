@@ -52,24 +52,31 @@ bool LinuxInputBox(std::string &entryLine)
     contentArea = gtk_dialog_get_content_area(GTK_DIALOG(dialog));
 
     gtk_container_add(GTK_CONTAINER(contentArea), entry);
-    gtk_dialog_add_button(GTK_DIALOG(dialog), "OK", 0);
+    gtk_dialog_add_button(GTK_DIALOG(dialog), "Cancel", GTK_RESPONSE_CANCEL);
+    gtk_dialog_add_button(GTK_DIALOG(dialog), "OK", GTK_RESPONSE_OK);
     gtk_entry_set_text(GTK_ENTRY(entry), entryLine.c_str());
+    gtk_entry_set_activates_default(GTK_ENTRY(entry), TRUE);
+    gtk_dialog_set_default_response(GTK_DIALOG(dialog), GTK_RESPONSE_OK);
 
-    g_signal_connect(dialog, "focus-out-event", G_CALLBACK(dialogFocusOutCallback), NULL);
+    // Remove focus-out callback to prevent dialog from closing when clicked
+    // g_signal_connect(dialog, "focus-out-event", G_CALLBACK(dialogFocusOutCallback), NULL);
     gtk_window_set_keep_above(GTK_WINDOW(dialog), true);
-    gtk_window_set_type_hint(GTK_WINDOW(dialog), GDK_WINDOW_TYPE_HINT_MENU);
+    gtk_window_set_type_hint(GTK_WINDOW(dialog), GDK_WINDOW_TYPE_HINT_DIALOG);
     gtk_window_set_position(GTK_WINDOW(dialog), GTK_WIN_POS_CENTER);
+    gtk_window_set_modal(GTK_WINDOW(dialog), TRUE);
     gtk_widget_show_all(dialog);
+    gtk_widget_grab_focus(entry);
 
     gint result = gtk_dialog_run(GTK_DIALOG(dialog));
     switch(result)
     {
-    case 0:
+    case GTK_RESPONSE_OK:
         entryLine = gtk_entry_get_text(GTK_ENTRY(entry));
         didChange = true;
         break;
+    case GTK_RESPONSE_CANCEL:
     default:
-        // CCLOG("Undefined. Perhaps dialog was closed");
+        // Dialog was cancelled or closed, don't change the text
         break;
     }
 

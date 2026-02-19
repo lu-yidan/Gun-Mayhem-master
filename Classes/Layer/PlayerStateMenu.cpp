@@ -24,13 +24,13 @@ bool PlayerStateMenu::init()
     player1->setPosition(322, 17);
     boardBack[1]->addChild(player1, 1);
 
-    livePlayer[1] = Label::createWithTTF(std::to_string(UserManager::getInstance()->Live), "fonts/gill-sans-mt-condensed/Gill Sans MT Condensed Bold.TTF", 60);
+    livePlayer[1] = Label::createWithTTF(std::to_string(UserManager::getInstance()->Live), "fonts/gill-sans-mt-condensed/Gill Sans MT Condensed Bold.ttf", 60);
     livePlayer[1]->setTextColor(Color4B(170, 0, 0, 255));
     livePlayer[1]->setAnchorPoint(Vec2(0, 0.5));
     livePlayer[1]->setPosition(110, 90);
     boardPlayer[1]->addChild(livePlayer[1], 1);
 
-    ammoPlayer[1] = Label::createWithTTF("0", "fonts/gill-sans-mt-condensed/Gill Sans MT Condensed Bold.TTF", 48);
+    ammoPlayer[1] = Label::createWithTTF("0", "fonts/gill-sans-mt-condensed/Gill Sans MT Condensed Bold.ttf", 48);
     ammoPlayer[1]->setTextColor(Color4B(255, 128, 0, 255));
     ammoPlayer[1]->setAnchorPoint(Vec2(0, 0.5));
     ammoPlayer[1]->setPosition(110, 40);
@@ -50,13 +50,13 @@ bool PlayerStateMenu::init()
     player2->setPosition(322, 17);
     boardBack[2]->addChild(player2, 1);
 
-    livePlayer[2] = Label::createWithTTF(std::to_string(UserManager::getInstance()->Live), "fonts/gill-sans-mt-condensed/Gill Sans MT Condensed Bold.TTF", 60);
+    livePlayer[2] = Label::createWithTTF(std::to_string(UserManager::getInstance()->Live), "fonts/gill-sans-mt-condensed/Gill Sans MT Condensed Bold.ttf", 60);
     livePlayer[2]->setTextColor(Color4B(170, 0, 0, 255));
     livePlayer[2]->setAnchorPoint(Vec2(0, 0.5));
     livePlayer[2]->setPosition(110, 90);
     boardPlayer[2]->addChild(livePlayer[2], 1);
 
-    ammoPlayer[2] = Label::createWithTTF("0", "fonts/gill-sans-mt-condensed/Gill Sans MT Condensed Bold.TTF", 48);
+    ammoPlayer[2] = Label::createWithTTF("0", "fonts/gill-sans-mt-condensed/Gill Sans MT Condensed Bold.ttf", 48);
     ammoPlayer[2]->setTextColor(Color4B(255, 128, 0, 255));
     ammoPlayer[2]->setAnchorPoint(Vec2(0, 0.5));
     ammoPlayer[2]->setPosition(110, 40);

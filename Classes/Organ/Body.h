@@ -10,7 +10,7 @@ class Body : public OrganBase
 {
 public:
 
-	bool Body::initWithName(const char* name);
+	bool initWithName(const char* name);
 
 	static Body* CreateWithName(const char* name);
 

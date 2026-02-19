@@ -1,5 +1,5 @@
 #include "GunBase.h"
-#include "Organ/hand.h"
+#include "Organ/Hand.h"
 #include "Sprite/CharacterBase.h"
 
 bool GunBase::init()

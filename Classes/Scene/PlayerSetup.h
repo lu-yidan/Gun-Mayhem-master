@@ -2,7 +2,7 @@
 #define PLAYER_SETUP_H
 
 #include "cocos2d.h"
-#include "extensions\cocos-ext.h"
+#include "extensions/cocos-ext.h"
 #include "ui/CocosGUI.h"
 #include "Transition.h"
 #include"Manager/UserManager.h"

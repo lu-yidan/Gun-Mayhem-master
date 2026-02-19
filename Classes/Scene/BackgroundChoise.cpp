@@ -15,7 +15,7 @@ bool BackgroundChoise::init() {
 	auto visibleSize = Director::getInstance()->getVisibleSize();
 	Vec2 origin = Director::getInstance()->getVisibleOrigin();
 	
-	//´´½¨±³¾°
+	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	auto background = Sprite::create("customGameMenu/background1.png");
 	background->setAnchorPoint(Vec2::ANCHOR_BOTTOM_LEFT);
 	background->setPosition(origin.x, origin.y);
@@ -30,13 +30,13 @@ bool BackgroundChoise::init() {
 	editbox1 = EditBox::create(Size(inputBox->getContentSize().width, inputBox->getContentSize().height), Scale9Sprite::create("customGameMenu/word.png"));
 	
 	editbox1->setPosition(Vec2(755.5, 1440-1045.5));
-	editbox1->setPlaceHolder("");//Õ¼Î»×Ö·û
-	editbox1->setFontColor(Color3B::BLACK);//ÉèÖÃÊäÈë×ÖÌåµÄÑÕÉ«
+	editbox1->setPlaceHolder("");//Õ¼Î»ï¿½Ö·ï¿½
+	editbox1->setFontColor(Color3B::BLACK);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«
 	editbox1->setTag(1);
 	this->addChild(editbox1, 2);
 
-	//²¼ÖÃ°´Å¥
-	//back°´Å¥
+	//ï¿½ï¿½ï¿½Ã°ï¿½Å¥
+	//backï¿½ï¿½Å¥
 	auto BackToMenuButton = ui::Button::create("customGameMenu/backUnselected.png", "customGameMenu/backSelected.png");
 	BackToMenuButton->setScale(1.0f);
 	BackToMenuButton->addTouchEventListener(CC_CALLBACK_2(BackgroundChoise::buttonCallBack, this));
@@ -49,7 +49,7 @@ bool BackgroundChoise::init() {
 	Continue->setPosition(Vec2(origin.x + visibleSize.width * 1690 / 2560, origin.y + 1440 - 1230));
 	this->addChild(Continue);
 
-//=============================================\\µØÍ¼Ñ¡Ôñ//=================================================================================================
+//=============================================\\ï¿½ï¿½Í¼Ñ¡ï¿½ï¿½//=================================================================================================
 	auto Random = Button::create("customGameMenu/randomUnselected.png", "customGameMenu/randomSelected.png");
 	Random->setPosition(Vec2(origin.x + visibleSize.width * 717.5 / 2560, 1440 - 420));
 
@@ -64,17 +64,19 @@ bool BackgroundChoise::init() {
 
 	auto irismood = Button::create("customGameMenu/irismoodUnselected.png", "customGameMenu/irismoodSelected.png");
 	irismood->setPosition(Vec2(origin.x + visibleSize.width * 522.5 / 2560, 1440 - 770));
+	irismood->setEnabled(false); // Disable since this map doesn't exist
 
 	auto highmoon = Button::create("customGameMenu/highmoonUnselected.png", "customGameMenu/highmoonSelected.png");
 	highmoon->setPosition(Vec2(origin.x + visibleSize.width * 522.5 / 2560, 1440 - 850));
+	highmoon->setEnabled(false); // Disable since this map doesn't exist
 
 	auto Default = Button::create("customGameMenu/defaultUnselected.png", "customGameMenu/defaultSelected.png");
 	Default->setPosition(Vec2(origin.x + visibleSize.width * 522.5 / 2560, 1440 - 930));
 
 
-	//ÉèÖÃµØÍ¼Ñ¡Ôñ°´Å¥µÄ¼àÌı
+	//ï¿½ï¿½ï¿½Ãµï¿½Í¼Ñ¡ï¿½ï¿½Å¥ï¿½Ä¼ï¿½ï¿½ï¿½
 	Random->addClickEventListener([=](Ref* sender) {		
-		//ÉèÖÃ°´Å¥µÄµã»÷ºóµÄ³ÖĞøĞ§¹û
+		//ï¿½ï¿½ï¿½Ã°ï¿½Å¥ï¿½Äµï¿½ï¿½ï¿½ï¿½Ä³ï¿½ï¿½ï¿½Ğ§ï¿½ï¿½
 		Random->loadTextureNormal("customGameMenu/randomSelected.png");
 		spacestation->loadTextureNormal("customGameMenu/spacestationUnselected.png");
 		sunsetcity->loadTextureNormal("customGameMenu/sunsetcityUnselected.png");
@@ -83,7 +85,7 @@ bool BackgroundChoise::init() {
 		highmoon->loadTextureNormal("customGameMenu/highmoonUnselected.png");
 		Default->loadTextureNormal("customGameMenu/defaultUnselected.png");
 
-		//ÉèÖÃÍ¼Æ¬
+		//ï¿½ï¿½ï¿½ï¿½Í¼Æ¬
 		srand((unsigned)time(0));
 		int num = rand() % 4;
 		switch (num) {
@@ -184,42 +186,8 @@ bool BackgroundChoise::init() {
 		this->addChild(pic);
 		GameManager::BackChoise = 3;
 		});
-	irismood->addClickEventListener([=](Ref* sender) {
-
-		spacestation->loadTextureNormal("customGameMenu/spacestationUnselected.png");
-		spacestation->setLocalZOrder(0);
-		Random->loadTextureNormal("customGameMenu/randomUnselected.png");
-		sunsetcity->loadTextureNormal("customGameMenu/sunsetcityUnselected.png");
-		sunsetcity->setLocalZOrder(0);
-		seele->loadTextureNormal("customGameMenu/seeleUnselected.png");
-		seele->setLocalZOrder(0);
-		irismood->loadTextureNormal("customGameMenu/irismoodSelected.png");
-		irismood->setLocalZOrder(2);
-		highmoon->loadTextureNormal("customGameMenu/highmoonUnselected.png");
-		highmoon->setLocalZOrder(0);
-		Default->loadTextureNormal("customGameMenu/defaultUnselected.png");
-		Default->setLocalZOrder(0);
-
-		GameManager::BackChoise = 5;
-		});
-	highmoon->addClickEventListener([=](Ref* sender) {
-
-		spacestation->loadTextureNormal("customGameMenu/spacestationUnselected.png");
-		spacestation->setLocalZOrder(0);
-		Random->loadTextureNormal("customGameMenu/randomUnselected.png");
-		sunsetcity->loadTextureNormal("customGameMenu/sunsetcityUnselected.png");
-		sunsetcity->setLocalZOrder(0);
-		seele->loadTextureNormal("customGameMenu/seeleUnselected.png");
-		seele->setLocalZOrder(0);
-		irismood->loadTextureNormal("customGameMenu/irismoodUnselected.png");
-		irismood->setLocalZOrder(0);
-		highmoon->loadTextureNormal("customGameMenu/highmoonSelected.png");
-		highmoon->setLocalZOrder(2);
-		Default->loadTextureNormal("customGameMenu/defaultUnselected.png");
-		Default->setLocalZOrder(0);
-
-		GameManager::BackChoise = 6;
-		});
+	// irismood and highmoon maps don't exist, so we don't add click listeners
+	// They are disabled buttons
 	Default->addClickEventListener([=](Ref* sender) {
 		
 		spacestation->loadTextureNormal("customGameMenu/spacestationUnselected.png");
@@ -251,11 +219,11 @@ bool BackgroundChoise::init() {
 	this->addChild(irismood);
 	this->addChild(highmoon);
 	this->addChild(Default);
-//===============================================\\µØÍ¼Ñ¡Ôñ²¿·Ö½áÊø//=================================================================
+//===============================================\\ï¿½ï¿½Í¼Ñ¡ï¿½ñ²¿·Ö½ï¿½ï¿½ï¿½//=================================================================
 
 
 
-	//Êó±ê¼àÌıÆ÷//GameBeginµÄ¼àÌı
+	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½//GameBeginï¿½Ä¼ï¿½ï¿½ï¿½
 	blacksprite = Sprite::create("customGameMenu/70buttonYello.png");
 	blacksprite->setAnchorPoint(Point(0.5, 0.5));
 	this->addChild(blacksprite,1);
@@ -305,7 +273,7 @@ void BackgroundChoise::buttonCotinue(Ref* ref, cocos2d::ui::Widget::TouchEventTy
 
 
 //
-//ÉèÖÃÊó±ê¼àÌı£¬ÓÃÓÚ»¬ÌõµÄÏÔÊ¾¡£ÕâÀïµÄÊó±ê¼àÌıÀàĞÍÎªonMouseMove
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÎªonMouseMove
 void BackgroundChoise::onMouseMove(Event* event)
 {
 	EventMouse* e = (EventMouse*)event;

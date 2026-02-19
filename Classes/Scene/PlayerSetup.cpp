@@ -18,16 +18,30 @@ bool PlayerSetup::init() {
 	Vec2 origin = Director::getInstance()->getVisibleOrigin();
 	manager = UserManager::getInstance();
 
-	//´´½¨±³¾°
-	auto background = Sprite::create("playerMenu/background.png");
-	background->setAnchorPoint(Vec2::ANCHOR_BOTTOM_LEFT);
-	background->setPosition(origin.x, origin.y);
-	auto contentSize = background->getContentSize();
-	background->setScale(visibleSize.width / contentSize.width, visibleSize.height / contentSize.height);;
-	this->addChild(background);
+	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	auto background = Sprite::create("playerMenu/Background.png");
+	if (background == nullptr) {
+		// Fallback: try alternative filename or create a colored background
+		background = Sprite::create("grey_background.png");
+		if (background == nullptr) {
+			// Last resort: create a solid color sprite
+			background = Sprite::create();
+			background->setTextureRect(Rect(0, 0, visibleSize.width, visibleSize.height));
+			background->setColor(Color3B(50, 50, 50));
+		}
+	}
+	if (background != nullptr) {
+		background->setAnchorPoint(Vec2::ANCHOR_BOTTOM_LEFT);
+		background->setPosition(origin.x, origin.y);
+		auto contentSize = background->getContentSize();
+		if (contentSize.width > 0 && contentSize.height > 0) {
+			background->setScale(visibleSize.width / contentSize.width, visibleSize.height / contentSize.height);
+		}
+		this->addChild(background);
+	}
 
-	//²¼ÖÃ°´Å¥
-	//back°´Å¥
+	//ï¿½ï¿½ï¿½Ã°ï¿½Å¥
+	//backï¿½ï¿½Å¥
 	auto BackToMenuButton = ui::Button::create("playerMenu/backUnselected.png", "playerMenu/backSelected.png");
 	BackToMenuButton->setScale(1.0f);
 	BackToMenuButton->addTouchEventListener(CC_CALLBACK_2(PlayerSetup::buttonCallBack, this));
@@ -39,7 +53,7 @@ bool PlayerSetup::init() {
 	Continue->addTouchEventListener(CC_CALLBACK_2(PlayerSetup::buttonCotinue, this));
 	Continue->setPosition(Vec2(origin.x + visibleSize.width * 1690 / 2560, origin.y + 1440 - 1230));
 	this->addChild(Continue);
-	//player1µÄÒ»ÏµÁÐ
+	//player1ï¿½ï¿½Ò»Ïµï¿½ï¿½
 	auto pattern1 = PlayerPattern(1);
 	pattern1->setPosition(Vec2(origin.x + 695, origin.y + 735));
 	this->addChild(pattern1);
@@ -226,7 +240,7 @@ void PlayerSetup::buttonCotinue(Ref* ref, cocos2d::ui::Widget::TouchEventType ty
 	}
 }
 
-//----------------------------------UserIDÄ£¿é---------------------------------------------------------------------------------------------------------
+//----------------------------------UserIDÄ£ï¿½ï¿½---------------------------------------------------------------------------------------------------------
 void PlayerSetup::UserID1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	auto back = Sprite::create("playerMenu/choose/back.png");
@@ -246,12 +260,16 @@ void PlayerSetup::UserID1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		});
 	
-	////ÎÄ±¾¿ò
+	////ï¿½Ä±ï¿½ï¿½ï¿½
 	auto inputBox = Sprite::create("playerMenu/Id/textSquare.png");
 	auto editbox = EditBox::create(Size(inputBox->getContentSize().width, inputBox->getContentSize().height), Scale9Sprite::create("playerMenu/Id/textSquare.png"));
 	editbox->setPosition(Vec2(1280, 1440 - 760));
-	editbox->setFontColor(Color3B::BLACK);//ÉèÖÃÊäÈë×ÖÌåµÄÑÕÉ«
-	editbox->setFont("fonts/gill-sans-mt-condensed/Gill Sans MT Condensed.TTF", 70);
+	editbox->setFontColor(Color3B::BLACK);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«
+	editbox->setFont("fonts/gill-sans-mt-condensed/Gill Sans MT Condensed.ttf", 70);
+	editbox->setInputMode(EditBox::InputMode::SINGLE_LINE);
+	editbox->setPlaceHolder("TYPE IN YOUR NAME HERE");
+	editbox->setPlaceholderFontColor(Color3B::GRAY);
+	editbox->setMaxLength(20);
 	editbox->setTextHorizontalAlignment(TextHAlignment::CENTER);
 	confirm->addClickEventListener([=](Ref* sender) {
 		auto text = editbox->getText();
@@ -298,13 +316,17 @@ void PlayerSetup::UserID2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		});
 	
-	////ÎÄ±¾¿ò
+	////ï¿½Ä±ï¿½ï¿½ï¿½
 	auto inputBox = Sprite::create("playerMenu/Id/textSquare.png");
 	auto editbox = EditBox::create(Size(inputBox->getContentSize().width, inputBox->getContentSize().height), Scale9Sprite::create("playerMenu/Id/textSquare.png"));
 	editbox->setPosition(Vec2(1280, 1440 - 760));
-	editbox->setFontColor(Color3B::BLACK);//ÉèÖÃÊäÈë×ÖÌåµÄÑÕÉ«
-	editbox->setFont("fonts/gill-sans-mt-condensed/Gill Sans MT Condensed.TTF",70);
-	editbox->setTextHorizontalAlignment(TextHAlignment::CENTER);//¾ÓÖÐ
+	editbox->setFontColor(Color3B::BLACK);//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½É«
+	editbox->setFont("fonts/gill-sans-mt-condensed/Gill Sans MT Condensed.ttf", 70);
+	editbox->setInputMode(EditBox::InputMode::SINGLE_LINE);
+	editbox->setPlaceHolder("TYPE IN YOUR NAME HERE");
+	editbox->setPlaceholderFontColor(Color3B::GRAY);
+	editbox->setMaxLength(20);
+	editbox->setTextHorizontalAlignment(TextHAlignment::CENTER);//ï¿½ï¿½ï¿½ï¿½
 	
 
 	confirm->addClickEventListener([=](Ref* sender) {
@@ -332,15 +354,15 @@ void PlayerSetup::UserID2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 	}
 }
 
-//------------------------ColorÄ£¿é------------------------PLAYER1-----------------------------------------------------------------------------
+//------------------------ColorÄ£ï¿½ï¿½------------------------PLAYER1-----------------------------------------------------------------------------
 void PlayerSetup::SQblack1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_skin[1] = "Black";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -352,10 +374,10 @@ void PlayerSetup::SQblue1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_skin[1] = "Blue";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -366,10 +388,10 @@ void PlayerSetup::SQgreen1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_skin[1] = "Green";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -380,10 +402,10 @@ void PlayerSetup::SQpink1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_skin[1] = "Pink";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -394,10 +416,10 @@ void PlayerSetup::SQpurple1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_skin[1] = "Purple";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -408,10 +430,10 @@ void PlayerSetup::SQred1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_skin[1] = "Red";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -422,10 +444,10 @@ void PlayerSetup::SQwhite1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_skin[1] = "White";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -436,10 +458,10 @@ void PlayerSetup::SQyellow1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_skin[1] = "Yellow";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -460,7 +482,7 @@ void PlayerSetup::bodyColor1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 	chooseBoard->setPosition(1280, 1440 - 720);
 	chooseBoard->setScale(1.0f);
 
-	//°´Å¥ÉèÖÃ
+	//ï¿½ï¿½Å¥ï¿½ï¿½ï¿½ï¿½
 	auto black = ui::Button::create("playerMenu/color/SQblack.png", "playerMenu/color/SQblack.png");
 	black->setScale(1.0f);
 	black->addTouchEventListener(CC_CALLBACK_2(PlayerSetup::SQblack1, this));
@@ -514,15 +536,15 @@ void PlayerSetup::bodyColor1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 	}
 }
 
-//------------------------ColorÄ£¿é------------------------PLAYER2-----------------------------------------------------------------------------
+//------------------------ColorÄ£ï¿½ï¿½------------------------PLAYER2-----------------------------------------------------------------------------
 void PlayerSetup::SQblack2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_skin[2] = "Black";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -534,10 +556,10 @@ void PlayerSetup::SQblue2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_skin[2] = "Blue";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -548,10 +570,10 @@ void PlayerSetup::SQgreen2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_skin[2] = "Green";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -562,10 +584,10 @@ void PlayerSetup::SQpink2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_skin[2] = "Pink";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -576,10 +598,10 @@ void PlayerSetup::SQpurple2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_skin[2] = "Purple";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -590,10 +612,10 @@ void PlayerSetup::SQred2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_skin[2] = "Red";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -604,10 +626,10 @@ void PlayerSetup::SQwhite2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_skin[2] = "White";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -618,10 +640,10 @@ void PlayerSetup::SQyellow2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_skin[2] = "Yellow";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -641,7 +663,7 @@ void PlayerSetup::bodyColor2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 	chooseBoard->setPosition(1280, 1440 - 720);
 	chooseBoard->setScale(1.0f);
 
-	//°´Å¥ÉèÖÃ
+	//ï¿½ï¿½Å¥ï¿½ï¿½ï¿½ï¿½
 	auto black = ui::Button::create("playerMenu/color/SQblack.png", "playerMenu/color/SQblack.png");
 	black->setScale(1.0f);
 	black->addTouchEventListener(CC_CALLBACK_2(PlayerSetup::SQblack2, this));
@@ -698,15 +720,15 @@ void PlayerSetup::bodyColor2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 
 
 
-//-------------*********----------DecoÄ£¿é---------------------PLAYER1------------------------------------------------------------------------------------------------
+//-------------*********----------DecoÄ£ï¿½ï¿½---------------------PLAYER1------------------------------------------------------------------------------------------------
 void PlayerSetup::DECdrop1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_hat[1] = "Drop";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -717,10 +739,10 @@ void PlayerSetup::DECtire1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_hat[1] = "Tie";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -731,10 +753,10 @@ void PlayerSetup::DECblackhat1(Ref* ref, cocos2d::ui::Widget::TouchEventType typ
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_hat[1] = "BlackHat";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -745,10 +767,10 @@ void PlayerSetup::DECwhitehat1(Ref* ref, cocos2d::ui::Widget::TouchEventType typ
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_hat[1] = "WhiteHat";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -759,10 +781,10 @@ void PlayerSetup::DECangel1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_hat[1] = "Angel";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -782,7 +804,7 @@ void PlayerSetup::Deco1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 	chooseBoard->setPosition(1280, 1440-720);
 	chooseBoard->setScale(1.0f);
 
-	//°´Å¥ÉèÖÃ
+	//ï¿½ï¿½Å¥ï¿½ï¿½ï¿½ï¿½
 	auto decdrop = ui::Button::create("playerMenu/choose/DECdrop.png", "playerMenu/choose/DECdrop.png");
 	decdrop->setScale(1.0f);
 	decdrop->addTouchEventListener(CC_CALLBACK_2(PlayerSetup::DECdrop1, this));
@@ -824,15 +846,15 @@ void PlayerSetup::Deco1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 	}
 }
 
-//----------------------DecoÄ£¿é-----------------player2-----------------------------------------------------------
+//----------------------DecoÄ£ï¿½ï¿½-----------------player2-----------------------------------------------------------
 void PlayerSetup::DECdrop2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_hat[2] = "Drop";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -843,10 +865,10 @@ void PlayerSetup::DECtire2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_hat[2] = "Tie";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -857,10 +879,10 @@ void PlayerSetup::DECblackhat2(Ref* ref, cocos2d::ui::Widget::TouchEventType typ
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_hat[2] = "BlackHat";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -871,10 +893,10 @@ void PlayerSetup::DECwhitehat2(Ref* ref, cocos2d::ui::Widget::TouchEventType typ
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_hat[2] = "WhiteHat";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -885,10 +907,10 @@ void PlayerSetup::DECangel2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_hat[2] = "Angel";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -908,7 +930,7 @@ void PlayerSetup::Deco2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 	chooseBoard->setPosition(1280, 1440 - 720);
 	chooseBoard->setScale(1.0f);
 
-	//°´Å¥ÉèÖÃ
+	//ï¿½ï¿½Å¥ï¿½ï¿½ï¿½ï¿½
 	auto decdrop = ui::Button::create("playerMenu/choose/DECdrop.png", "playerMenu/choose/DECdrop.png");
 	decdrop->setScale(1.0f);
 	decdrop->addTouchEventListener(CC_CALLBACK_2(PlayerSetup::DECdrop2, this));
@@ -950,15 +972,15 @@ void PlayerSetup::Deco2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 	}
 }
 
-//-------------*********----------faceÄ£¿é---------------------PLAYER1------------------------------------------------------------------------------------------------
+//-------------*********----------faceÄ£ï¿½ï¿½---------------------PLAYER1------------------------------------------------------------------------------------------------
 void PlayerSetup::FCcross1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_face[1] = "Cross";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -969,10 +991,10 @@ void PlayerSetup::FCglass1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_face[1] = "Glass";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -983,10 +1005,10 @@ void PlayerSetup::FCnormal1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_face[1] = "Normal";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -997,10 +1019,10 @@ void PlayerSetup::FCsmiledot1(Ref* ref, cocos2d::ui::Widget::TouchEventType type
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_face[1] = "Dot";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -1011,10 +1033,10 @@ void PlayerSetup::FCsmiletiebag1(Ref* ref, cocos2d::ui::Widget::TouchEventType t
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_face[1] = "Smile";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -1034,7 +1056,7 @@ void PlayerSetup::face1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 	chooseBoard->setPosition(1280, 1440 - 720);
 	chooseBoard->setScale(1.0f);
 
-	//°´Å¥ÉèÖÃ
+	//ï¿½ï¿½Å¥ï¿½ï¿½ï¿½ï¿½
 	auto FCcross = ui::Button::create("playerMenu/face/FCcross.png", "playerMenu/face/FCcross.png");
 	FCcross->setScale(1.0f);
 	FCcross->addTouchEventListener(CC_CALLBACK_2(PlayerSetup::FCcross1, this));
@@ -1074,15 +1096,15 @@ void PlayerSetup::face1(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 }
 
 
-//-------------*********----------faceÄ£¿é---------------------PLAYER1------------------------------------------------------------------------------------------------
+//-------------*********----------faceÄ£ï¿½ï¿½---------------------PLAYER1------------------------------------------------------------------------------------------------
 void PlayerSetup::FCcross2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_face[2] = "Cross";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -1093,10 +1115,10 @@ void PlayerSetup::FCglass2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_face[2] = "Glass";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -1107,10 +1129,10 @@ void PlayerSetup::FCnormal2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_face[2] = "Normal";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -1121,10 +1143,10 @@ void PlayerSetup::FCsmiledot2(Ref* ref, cocos2d::ui::Widget::TouchEventType type
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_face[2] = "Dot";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -1135,10 +1157,10 @@ void PlayerSetup::FCsmiletiebag2(Ref* ref, cocos2d::ui::Widget::TouchEventType t
 {
 	switch (type) {
 	case Widget::TouchEventType::ENDED:
-		//ÔÚ ³õÊ¼»¯.cpp Àï³õÊ¼»¯ÐÅÏ¢
+		//ï¿½ï¿½ ï¿½ï¿½Ê¼ï¿½ï¿½.cpp ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½Ï¢
 		manager->player_face[2] = "Smile";
 
-		//»ØÈ¥
+		//ï¿½ï¿½È¥
 		Director::getInstance()->replaceScene(PlayerSetup::create());
 		break;
 	default:
@@ -1157,7 +1179,7 @@ void PlayerSetup::face2(Ref* ref, cocos2d::ui::Widget::TouchEventType type)
 	chooseBoard->setPosition(1280, 1440 - 720);
 	chooseBoard->setScale(1.0f);
 
-	//°´Å¥ÉèÖÃ
+	//ï¿½ï¿½Å¥ï¿½ï¿½ï¿½ï¿½
 	auto FCcross = ui::Button::create("playerMenu/face/FCcross.png", "playerMenu/face/FCcross.png");
 	FCcross->setScale(1.0f);
 	FCcross->addTouchEventListener(CC_CALLBACK_2(PlayerSetup::FCcross2, this));

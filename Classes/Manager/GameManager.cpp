@@ -106,4 +106,5 @@ std::map<std::string, EventKeyboard::KeyCode> GameManager::getKeyMap(int name)
         return map1;
     if (name == 2)
         return map2;
+    return map1; // 默认返回 map1
 }

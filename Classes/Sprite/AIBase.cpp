@@ -1,5 +1,8 @@
 #include "AIBase.h"
 #include "Stuff/Package/PackageEvent.h"
+#if (CC_TARGET_PLATFORM == CC_PLATFORM_LINUX)
+#include <unistd.h>
+#endif
 
 bool AIBase::init(int tag, MapBase* map)
 {
@@ -30,7 +33,7 @@ void AIBase::MoveEvent()
 
     int distance = 100 * 5;
     if ((abs(this->floor - opponent->floor) >= 2 || Readytodie(opponent)) && !this->map->packageEvent->packages.empty() && 
-        (this->gun == this->initGun || skills.empty())) {//ÕÒ°ü
+        (this->gun == this->initGun || skills.empty())) {//ï¿½Ò°ï¿½
         double distance_package = 999999999;
         PackageBase* close_package = nullptr;
         for (auto package : this->map->packageEvent->packages) {
@@ -45,9 +48,9 @@ void AIBase::MoveEvent()
             }
 
         }
-        if (close_package != nullptr) {//ÕÒÂ·
+        if (close_package != nullptr) {//ï¿½ï¿½Â·
             this->findPackage = true;
-            if (this->floor == close_package->endFloor) {//Í¬Ò»²ã£¬×óÓÒÒÆ¶¯
+            if (this->floor == close_package->endFloor) {//Í¬Ò»ï¿½ã£¬ï¿½ï¿½ï¿½ï¿½ï¿½Æ¶ï¿½
                 if (close_package->getPosition().x - this->getPosition().x > 0) {
                     keyMap["left"] = false;
                     keyMap["right"] = true;
@@ -61,16 +64,16 @@ void AIBase::MoveEvent()
                     keyMap["right"] = false;
                     keyMap["left"] = false;
                 }
-                if (!this->InTheBoundary(this->map->Floor[this->floor], this->getPositionX() + (this->x_speed > 0 ? 20 : -20)) && //*ÌáÇ°ÆðÌø*
+                if (!this->InTheBoundary(this->map->Floor[this->floor], this->getPositionX() + (this->x_speed > 0 ? 20 : -20)) && //*ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½*
                     !opponent->inTheAir) {
                     keyMap["up"] = true;
                 }
             }
-            else {//²»ÔÚÍ¬Ò»²ã£¬ÐèÒªÉÏÏÂÒÆ¶¯
+            else {//ï¿½ï¿½ï¿½ï¿½Í¬Ò»ï¿½ã£¬ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½ï¿½Æ¶ï¿½
                 if (!this->inTheAir) {
                     int up = this->floor < close_package->endFloor ? 1 : -1;
                     int step = 0;
-                    if (std::abs(this->floor - close_package->endFloor) == 1) {//Ïà²îÒ»²ãµÄÇé¿ö:ÕÒÈË
+                    if (std::abs(this->floor - close_package->endFloor) == 1) {//ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½:ï¿½ï¿½ï¿½ï¿½
                         for (int i = 0; i < (this->map->Floor[close_package->endFloor].size()); i += 2) {
                             if (close_package->getPositionX() > this->map->Floor[close_package->endFloor][i] && close_package->getPositionX() < this->map->Floor[close_package->endFloor][i + 1]) {
                                 step = i;
@@ -78,9 +81,9 @@ void AIBase::MoveEvent()
                             }
                         }
                     }
-                    else {//Ïà²î¶à²ãµÄÇé¿ö:ÕÒ×î½üµÄÌ¨½×
+                    else {//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½:ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ì¨ï¿½ï¿½
                         int colse_step = 0;
-                        //ÕÒÈËµÄÇé¿ö
+                        //ï¿½ï¿½ï¿½Ëµï¿½ï¿½ï¿½ï¿½
                         float minDistance = 9999;
                         int target_floor = this->floor + up;
                         for (int i = 0; i < (this->map->Floor[target_floor].size()); i += 2) {
@@ -99,8 +102,8 @@ void AIBase::MoveEvent()
             }
         }
     }
-    if (!Readytodie(opponent)) {//*¶ÔÊÖÃ»ËÀ¾Í¼ÌÐøÅÐ¶¨*
-        if (this->floor_actual == opponent->floor_actual) {//Í¬Ò»²ã£¬×óÓÒÒÆ¶¯
+    if (!Readytodie(opponent)) {//*ï¿½ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½Í¼ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½*
+        if (this->floor_actual == opponent->floor_actual) {//Í¬Ò»ï¿½ã£¬ï¿½ï¿½ï¿½ï¿½ï¿½Æ¶ï¿½
             if (opponent->getPosition().x - this->getPosition().x > distance) {
                 keyMap["left"] = false;
                 keyMap["right"] = true;
@@ -114,7 +117,7 @@ void AIBase::MoveEvent()
                 keyMap["right"] = false;
                 keyMap["left"] = false;
             }
-            if (!this->InTheBoundary(this->map->Floor[this->floor], this->getPositionX() + (this->x_speed > 0 ? 20 : -20)) && //*ÌáÇ°ÆðÌø*
+            if (!this->InTheBoundary(this->map->Floor[this->floor], this->getPositionX() + (this->x_speed > 0 ? 20 : -20)) && //*ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½*
                 !opponent->inTheAir) {
                 keyMap["up"] = true;
             }
@@ -126,10 +129,10 @@ void AIBase::MoveEvent()
     }
 
     if (this->inTheAir && !this->isDoubleJump) {
-        keyMap["up"] = false;//*È¡ÏûÎÞÎ½µÄ¶þ¶ÎÌø*
+        keyMap["up"] = false;//*È¡ï¿½ï¿½ï¿½ï¿½Î½ï¿½Ä¶ï¿½ï¿½ï¿½ï¿½ï¿½*
     }
 
-    //·ÀÖ¹ÅÜ³ö±ß½ç
+    //ï¿½ï¿½Ö¹ï¿½Ü³ï¿½ï¿½ß½ï¿½
     if (this->inTheAir) {
         if (this->y_speed < 0 && this->getPositionY() - map->floor_base - map->floor_height * floor < map->floor_base) {
             if (this->getPositionX() < this->map->Floor[floor].front()) {
@@ -148,7 +151,7 @@ void AIBase::MoveEvent()
         }
     }
 
-    //Èç¹û±»×Óµ¯´òÖÐ
+    //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½ï¿½
     if (std::abs(this->x_speed) > this->status->x_maxSpeed) {
         if (x_speed < 0) {
             keyMap["left"] = false;
@@ -168,9 +171,9 @@ void AIBase::MoveEvent()
 
 void AIBase::ShotEvent()
 {
-    if (this->gun->releaseToShot && this->keyMap["shot"] == true) {//ÉÏ´Î¿ªÇ¹£¬Ôò±¾´Î²»¿ªÇ¹¡££¨°ôÇò°ô£©
+    if (this->gun->releaseToShot && this->keyMap["shot"] == true) {//ï¿½Ï´Î¿ï¿½Ç¹ï¿½ï¿½ï¿½ò±¾´Î²ï¿½ï¿½ï¿½Ç¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         this->keyMap["shot"] = false;
-        Sleep(1);
+        usleep(1000); // 1ms sleep for Linux compatibility
     }
     else {
         if ((opponent->floor != map->Floor.size() - 1 || !opponent->inTheAir) && this->valid)
@@ -202,7 +205,7 @@ void AIBase::reset() {
     keyMap["down"] = false;
 
 }
-int AIBase::find_thisStep() {//ÕÒµ½×ÔÉíËù´¦step
+int AIBase::find_thisStep() {//ï¿½Òµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½step
     for (int i = 0; i < this->map->Floor[this->floor].size(); i += 2) {
         if (this->getPositionX() >= this->map->Floor[this->floor][i] &&
             this->getPositionX() <= this->map->Floor[this->floor][i + 1]) {
@@ -224,7 +227,7 @@ bool AIBase::Readytodie(CharacterBase* player) {
     return false;
 }
 
-bool AIBase::opponentReadytodie()//ÅÐ¶¨Íæ¼ÒÊÇ·ñ×¼±¸ËÀÍö
+bool AIBase::opponentReadytodie()//ï¿½Ð¶ï¿½ï¿½ï¿½ï¿½ï¿½Ç·ï¿½×¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 {
     for (int floor = opponent->floor; floor >= 0; floor--) {
         for (int i = 0; i < this->map->Floor[floor].size(); i += 2) {
@@ -237,7 +240,7 @@ bool AIBase::opponentReadytodie()//ÅÐ¶¨Íæ¼ÒÊÇ·ñ×¼±¸ËÀÍö
     return true;
 }
 
-void AIBase::jumpTofloor(int up, int step) {//ÌøÔ¾º¯Êý£¬up£º1£¨ÉÏÌø£©£¬-1£¨ÏÂÌø£©£»step£ºÄ¿±êÌ¨½×
+void AIBase::jumpTofloor(int up, int step) {//ï¿½ï¿½Ô¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½upï¿½ï¿½1ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½-1ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½stepï¿½ï¿½Ä¿ï¿½ï¿½Ì¨ï¿½ï¿½
     if (step < 0) { return; }
     std::string keyboard = up == 1 ? "up" : "down";
     float add_width = 20;
@@ -266,10 +269,10 @@ void AIBase::jumpTofloor(int up, int step) {//ÌøÔ¾º¯Êý£¬up£º1£¨ÉÏÌø£©£¬-1£¨ÏÂÌø£
 }
 
 void AIBase::FindFloor() {
-    //²»ÔÚÍ¬Ò»²ã£¬ÐèÒªÉÏÏÂÒÆ¶¯
+    //ï¿½ï¿½ï¿½ï¿½Í¬Ò»ï¿½ã£¬ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½ï¿½Æ¶ï¿½
     int up = this->floor < opponent->floor ? 1 : -1;
     int step = 0;
-    if (std::abs(this->floor - opponent->floor) == 1) {//Ïà²îÒ»²ãµÄÇé¿ö:ÕÒÈË
+    if (std::abs(this->floor - opponent->floor) == 1) {//ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½:ï¿½ï¿½ï¿½ï¿½
         for (int i = 0; i < (this->map->Floor[opponent->floor].size()); i += 2) {
             if (opponent->getPositionX() > this->map->Floor[opponent->floor][i] && opponent->getPositionX() < this->map->Floor[opponent->floor][i + 1]) {
                 step = i;
@@ -277,8 +280,8 @@ void AIBase::FindFloor() {
             }
         }
     }
-    else {//Ïà²î¶à²ãµÄÇé¿ö:ÕÒ×î½üµÄÌ¨½×
-        //ÕÒ×î½üPackage
+    else {//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½:ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ì¨ï¿½ï¿½
+        //ï¿½ï¿½ï¿½ï¿½ï¿½Package
         int d = pow(abs(this->getPositionX() - opponent->getPositionX()), 2) + pow(abs(this->getPositionY() - opponent->getPositionY()), 2);
         PackageBase* colsePackage;
         if (!this->map->packageEvent->packages.empty()) {
@@ -297,7 +300,7 @@ void AIBase::FindFloor() {
         }
 
         int colse_step = 0;
-        //ÕÒÈËµÄÇé¿ö
+        //ï¿½ï¿½ï¿½Ëµï¿½ï¿½ï¿½ï¿½
         if (d >= pow(abs(this->getPositionX() - opponent->getPositionX()), 2) + pow(abs(this->getPositionY() - opponent->getPositionY()), 2) || this->gun != this->initGun) {
             float minDistance = 9999;
 
@@ -312,7 +315,7 @@ void AIBase::FindFloor() {
                 }
             }
         }
-        else if (!this->map->packageEvent->packages.empty()) {//ÕÒPackageÇé¿ö
+        else if (!this->map->packageEvent->packages.empty()) {//ï¿½ï¿½Packageï¿½ï¿½ï¿½
             auto package = colsePackage;
             int distance = 0;
             this->reset();
