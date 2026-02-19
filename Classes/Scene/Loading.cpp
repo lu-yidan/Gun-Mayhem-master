@@ -1,4 +1,5 @@
 #include "Loading.h"
+#include "platform/CCFileUtils.h"
 
 Scene* Loading::createScene()
 {
@@ -13,6 +14,9 @@ bool Loading::init()
     if (!Layer::init())
         return false;
     isloaddone = false;
+    
+    // 添加 body_gameart 路径到资源搜索路径，使整个游戏都能使用该目录下的贴图
+    FileUtils::getInstance()->addSearchPath("body_gameart");
     
     Size visibleSize = Director::getInstance()->getVisibleSize();
     Vec2 origin = Director::getInstance()->getVisibleOrigin();

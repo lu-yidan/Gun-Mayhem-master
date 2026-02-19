@@ -1,4 +1,5 @@
 #include "SuperJump.h"
+#include "Manager/GameManager.h"
 
 SuperJump::SuperJump(CharacterBase* player)
 {
@@ -9,7 +10,7 @@ SuperJump::SuperJump(CharacterBase* player)
 	
 
 	storingPower = false;
-	headPosition = Vec2(65 / 2.2 - 8, 130 / 2.2 - 2);
+	headPosition = Vec2(65 / 2.2 - 8, 130 / 2.2 - 2) + GameManager::HeadPositionOffset;
 }
 
 SuperJump::~SuperJump()

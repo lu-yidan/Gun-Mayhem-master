@@ -1,5 +1,6 @@
 #include "PlayerStateMenu.h"
 #include "Manager/UserManager.h"
+#include "Manager/GameManager.h"
 #include "Map/MapBase.h"
 
 bool PlayerStateMenu::init()
@@ -103,16 +104,20 @@ Sprite* PlayerStateMenu::CreateAvatar(int tag)
     hat->setFlippedX(true);
 
 
-    head->setPosition(Vec2(-(65 / 2.2 - 8), 130 / 2.2 - 2));
+    head->setPosition(Vec2(-(65 / 2.2 - 8), 130 / 2.2 - 2) + Vec2(-GameManager::HeadPositionOffset.x, GameManager::HeadPositionOffset.y));
 	player->addChild(head, 1);
 
+#if SHOW_HAT
 	hat->setPosition(Vec2(0, 0) + head->getContentSize() / 2);
 	head->addChild(hat, 3);
+#endif
 
+#if SHOW_FACE
 	face->setPosition(Vec2(0, 0) + head->getContentSize() / 2);
 	head->addChild(face, 2);
+#endif
 
-	body->setPosition(Vec2(0, 0));
+	body->setPosition(Vec2(0, 0) + GameManager::BodyPositionOffset);
 	player->addChild(body, 0);
 
     player->setScale(1.2);

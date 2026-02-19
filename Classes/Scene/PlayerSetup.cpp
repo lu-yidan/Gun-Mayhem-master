@@ -184,30 +184,34 @@ Sprite* PlayerSetup::PlayerPattern(int tag)
 	Sprite* hat = GameManager::Hats[manager->player_hat[tag]]?
 		Sprite::createWithSpriteFrameName(GameManager::Hats[manager->player_hat[tag]]): new Sprite();
 
-	head->setPosition(Vec2(65 / 2.2 - 8, 130 / 2.2 - 2));
+	head->setPosition(Vec2(65 / 2.2 - 8, 130 / 2.2 - 2) + GameManager::HeadPositionOffset);
 	player->addChild(head, 1);
 
-	hand1->setPosition(Vec2(-31 / 2.2, -55 / 2.2));
+	hand1->setPosition(Vec2(-31 / 2.2, -55 / 2.2) + GameManager::HandPositionOffset);
 	player->addChild(hand1, 4);
 
+#if SHOW_HAT
 	hat->setPosition(Vec2(0, 0) + head->getContentSize() / 2);
 	head->addChild(hat, 3);
+#endif
 
+#if SHOW_FACE
 	face->setPosition(Vec2(0, 0) + head->getContentSize()/2);
 	head->addChild(face, 2);
+#endif
 
-	hand2->setPosition(Vec2(109 / 2.2, -29 / 2.2));
+	hand2->setPosition(Vec2(109 / 2.2, -29 / 2.2) + GameManager::HandPositionOffset);
 	player->addChild(hand2, -1);
 
-	foot1->setPosition(Vec2(-67 / 2.2, -199 / 2.2));
+	foot1->setPosition(Vec2(-67 / 2.2, -199 / 2.2) + GameManager::FeetPositionOffset);
 	foot1->setAnchorPoint(Vec2(0.2, 0.25));
 	player->addChild(foot1, 3);
 
-	foot2->setPosition(Vec2(33 / 2.2, -169 / 2.2));
+	foot2->setPosition(Vec2(33 / 2.2, -169 / 2.2) + GameManager::FeetPositionOffset);
 	foot2->setAnchorPoint(Vec2(0.2, 0.25));
 	player->addChild(foot2, -1);
 
-	body->setPosition(Vec2(0, 0));
+	body->setPosition(Vec2(0, 0) + GameManager::BodyPositionOffset);
 	player->addChild(body, 0);
 
 	player->setScale(2);

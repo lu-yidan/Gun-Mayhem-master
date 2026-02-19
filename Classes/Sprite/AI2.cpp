@@ -45,11 +45,21 @@ void AI2::initBody()
     organs.push_back(body);
     head = Head::CreateWithName(GameManager::Heads[player_name]);
     organs.push_back(head);
+
+#if SHOW_HAT
     hat = Hat::CreateWithName(GameManager::Hats[hat_name]);
     organs.push_back(hat);
+#else
+    hat = nullptr;
+#endif
+
     //��֫����
+#if SHOW_FACE
     face = Face::CreateWithName(GameManager::Faces[face_name]);
     organs.push_back(face);
+#else
+    face = nullptr;
+#endif
     hand1 = Hand::CreateWithName(GameManager::Hands[player_name]);
     organs.push_back(hand1);
     hand2 = Hand::CreateWithName(GameManager::Hands[player_name]);
@@ -63,30 +73,34 @@ void AI2::initBody()
 
     gun = Gun_Glock::create();
 
-    head->setPosition(Vec2(65 / 2.2 - 8, 130 / 2.2 - 2));
+    head->setPosition(Vec2(65 / 2.2 - 8, 130 / 2.2 - 2) + GameManager::HeadPositionOffset);
     this->addChild(head, 1);
 
-    hand1->initPosition = Vec2(-31 / 2.2, -55 / 2.2);
+    hand1->initPosition = Vec2(-31 / 2.2, -55 / 2.2) + GameManager::HandPositionOffset;
     hand1->setPosition(hand1->initPosition);
     this->addChild(hand1, 4);
 
+#if SHOW_HAT
     hat->setPosition(Vec2(0, 0));
     head->addChild(hat, 3);
+#endif
 
+#if SHOW_FACE
     face->setPosition(Vec2(0, 0));
     head->addChild(face, 2);
+#endif
 
-    hand2->initPosition = Vec2(109 / 2.2, -29 / 2.2);
+    hand2->initPosition = Vec2(109 / 2.2, -29 / 2.2) + GameManager::HandPositionOffset;
     hand2->setPosition(hand2->initPosition);
     this->addChild(hand2, -1);
 
-    feet1->setPosition(Vec2(-67 / 2.2, -199 / 2.2));
+    feet1->setPosition(Vec2(-67 / 2.2, -199 / 2.2) + GameManager::FeetPositionOffset);
     this->addChild(feet1, 3);
 
-    feet2->setPosition(Vec2(33 / 2.2, -169 / 2.2));
+    feet2->setPosition(Vec2(33 / 2.2, -169 / 2.2) + GameManager::FeetPositionOffset);
     this->addChild(feet2, -1);
 
-    body->setPosition(Vec2(0, 0));
+    body->setPosition(Vec2(0, 0) + GameManager::BodyPositionOffset);
     this->addChild(body, 0);
 
     hand1->GetGun(gun, true);

@@ -81,6 +81,16 @@ std::map<std::string, const char*> GameManager::Costumes = {
 };
 
 int GameManager::BackChoise = 0;
+// 例如：向右偏移 5 像素，向上偏移 3 像素
+// Vec2 GameManager::HeadPositionOffset = Vec2(5, 3);
+
+// 或向左、向下偏移
+// Vec2 GameManager::HeadPositionOffset = Vec2(-2, -5);
+
+Vec2 GameManager::HeadPositionOffset = Vec2(-18, -20);
+Vec2 GameManager::BodyPositionOffset = Vec2(0, -35);
+Vec2 GameManager::HandPositionOffset = Vec2(-14, -25);
+Vec2 GameManager::FeetPositionOffset = Vec2(10, 4);
 
 std::vector<std::string> GameManager::BackChoises = {
     "spacestation","sunsetcity","seele","irismood","highmoon","default"

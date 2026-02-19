@@ -4,6 +4,7 @@
 #include "Skill/SpeedUp.h"
 #include "Map/MapBase.h"
 #include "Manager/Shake.h"
+#include "Manager/GameManager.h"
 #include <iostream>
 
 bool CharacterBase::init(int tag, MapBase* map)
@@ -45,9 +46,13 @@ Sprite* CharacterBase::clone()
     Sprite* _hand2 = Sprite::createWithSpriteFrameName(hand2->name);
     Sprite* _foot1 = Sprite::createWithSpriteFrameName(feet1->name);
     Sprite* _foot2 = Sprite::createWithSpriteFrameName(feet2->name);
+#if SHOW_FACE
     Sprite* _face = Sprite::createWithSpriteFrameName(face->name);
+#endif
+#if SHOW_HAT
     Sprite* _hat = GameManager::Hats[UserManager::getInstance()->player_hat[getTag()]] ?
         Sprite::createWithSpriteFrameName(GameManager::Hats[UserManager::getInstance()->player_hat[getTag()]]) : new Sprite();
+#endif
     Sprite* _gun_right = gun->RightGun();
     Sprite* _gun_left = gun->LeftGun();
     if (gun->change) {
@@ -61,8 +66,12 @@ Sprite* CharacterBase::clone()
     _hand2->setFlippedX(hand2->isFlippedX());
     _foot1->setFlippedX(feet1->isFlippedX());
     _foot2->setFlippedX(feet2->isFlippedX());
+#if SHOW_FACE
     _face->setFlippedX(face->isFlippedX());
+#endif
+#if SHOW_HAT
     _hat->setFlippedX(hat->isFlippedX());
+#endif
     if(_gun_right)_gun_right->setFlippedX(gun->isFlippedX());
     if(_gun_left)_gun_left->setFlippedX(gun->isFlippedX());
 
@@ -84,8 +93,12 @@ Sprite* CharacterBase::clone()
     _hand2->setPosition(hand2->getPosition() + hand2->organ->getPosition() + origin);
     _foot1->setPosition(feet1->getPosition() + feet1->organ->getPosition() + origin);
     _foot2->setPosition(feet2->getPosition() + feet2->organ->getPosition() + origin);
+#if SHOW_FACE
     _face->setPosition(face->getPosition() + face->organ->getPosition() + _head->getContentSize() / 2);
+#endif
+#if SHOW_HAT
     _hat->setPosition(hat->organ->getPosition() + _head->getContentSize() / 2);
+#endif
     if(_gun_right)_gun_right->setPosition(gun->gun_right->getPosition());
     if (_gun_left)_gun_left->setPosition(gun->gun_left->getPosition());
 
@@ -94,8 +107,12 @@ Sprite* CharacterBase::clone()
     _body->addChild(_hand2, -1);
     _body->addChild(_foot1, 1);
     _body->addChild(_foot2, -1);
+#if SHOW_FACE
     _head->addChild(_face, 1);
+#endif
+#if SHOW_HAT
     _head->addChild(_hat, 2);
+#endif
     if(_gun_right)_hand1->addChild(_gun_right, -1);
     if (_gun_left)_hand2->addChild(_gun_left, 1);
 
@@ -149,7 +166,7 @@ void CharacterBase::update(float dt)
 
         }
         if (inTheAir) {
-            //ÌøÆðÔÝÍ£×ßÂ·¶¯×÷
+            //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í£ï¿½ï¿½Â·ï¿½ï¿½ï¿½ï¿½
             StopWalk();
             if (std::abs(y_speed) <= std::abs(status->gravitation * dt) && status->gravitation < 0)
                 MoveDelay(false, false);
@@ -230,7 +247,7 @@ void CharacterBase::update(float dt)
             if (x_speed * accelerate > 0 && std::abs(x_speed) > status->x_maxSpeed )
                 x_speed -= accelerate * dt;
         }
-        else if(! inTheAir) {//²»ÊÜÍâÁ¦×ÔÈ»Ä¦²Á¼õËÙ
+        else if(! inTheAir) {//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È»Ä¦ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             accelerate = x_speed > 0 ? -status->resistance : status->resistance;
             if (std::abs(accelerate * dt) > std::abs(x_speed))
                 x_speed = 0;
@@ -253,8 +270,8 @@ void CharacterBase::update(float dt)
             
             if(gun->shot) {
                 if(!gun->change){
-                    hand1->RaiseHandToShoot(map,true);//true´ú±íÓÒÊÖ
-                    hand2->RaiseHandToShoot(map,false);//false´ú±í×óÊÖ
+                    hand1->RaiseHandToShoot(map,true);//trueï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+                    hand2->RaiseHandToShoot(map,false);//falseï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
                     this->_flippedX ? x_speed += gun->recoilSpeed : x_speed -= gun->recoilSpeed;
                     if (std::abs(x_speed) > status->x_maxSpeed)
