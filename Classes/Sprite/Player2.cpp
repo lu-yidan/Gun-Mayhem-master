@@ -1,5 +1,6 @@
 #include "Player2.h"
 #include "Skill/SpeedUp.h"
+#include "platform/CCFileUtils.h"
 
 Player2* Player2::createWithTag(int name, MapBase* map)
 {
@@ -40,6 +41,20 @@ void Player2::initBody()
     player_name = manager->player_skin[this->getTag()];
     face_name = manager->player_face[this->getTag()];
     hat_name = manager->player_hat[this->getTag()];
+
+    // 选择贴图根目录：player1 用 body_trump，player2 用 body_xi
+    auto fileUtils = FileUtils::getInstance();
+    auto oldSearchPaths = fileUtils->getSearchPaths();
+    auto newSearchPaths = oldSearchPaths;
+    if (this->getTag() == 1)
+    {
+        newSearchPaths.insert(newSearchPaths.begin(), "body_trump");
+    }
+    else if (this->getTag() == 2)
+    {
+        newSearchPaths.insert(newSearchPaths.begin(), "body_xi");
+    }
+    fileUtils->setSearchPaths(newSearchPaths);
 
     //ͷ�������ñ��
     body = Body::CreateWithName(GameManager::Bodys[player_name]);
@@ -103,6 +118,9 @@ void Player2::initBody()
 
     body->setPosition(Vec2(0, 0) + GameManager::BodyPositionOffset);
     this->addChild(body, 0);
+
+    // 还原搜索路径，避免影响其他资源加载
+    fileUtils->setSearchPaths(oldSearchPaths);
 
     hand1->GetGun(gun,true);
     hand2->GetGun(gun, false);

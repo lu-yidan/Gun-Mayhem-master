@@ -49,7 +49,7 @@ bool OrganBase::initWithName(const char* name)
             }
             else if (lowerFileName.find("head") != std::string::npos) {
                 // targetSize = Size(84, 82);   // head 的标准尺寸
-                targetSize = Size(129, 114);   // head 的标准尺寸
+                targetSize = Size(120, 120);   // head 的标准尺寸
             }
             else if (lowerFileName.find("hand") != std::string::npos) {
                 targetSize = Size(28, 28);   // hand 的标准尺寸
