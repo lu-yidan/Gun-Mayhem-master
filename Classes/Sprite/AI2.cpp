@@ -84,9 +84,10 @@ void AI2::initBody()
     feet2 = Foot::CreateWithName(GameManager::Feet[player_name]);
     organs.push_back(feet2);
 
+    // 在搜索路径还原之前创建 gun，这样 gun 可以从对应目录加载
+    // initGun 是初始武器的模板，gun 是当前使用的武器（初始时是 initGun 的克隆）
     initGun = Gun_Glock::create();
-
-    gun = Gun_Glock::create();
+    gun = initGun->clone();
 
     head->setPosition(Vec2(65 / 2.2 - 8, 130 / 2.2 - 2) + GameManager::HeadPositionOffset);
     this->addChild(head, 1);
@@ -118,7 +119,7 @@ void AI2::initBody()
     body->setPosition(Vec2(0, 0) + GameManager::BodyPositionOffset);
     this->addChild(body, 0);
 
-    // 还原搜索路径，避免影响其他资源加载
+    // 还原搜索路径，避免影响其他资源加载（在 gun 创建之后还原）
     fileUtils->setSearchPaths(oldSearchPaths);
 
     hand1->GetGun(gun, true);

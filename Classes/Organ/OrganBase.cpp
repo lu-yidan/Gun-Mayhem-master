@@ -45,7 +45,7 @@ bool OrganBase::initWithName(const char* name)
             Size targetSize;
             if (lowerFileName.find("body") != std::string::npos) {
                 // targetSize = Size(97, 149);  // body 的标准尺寸
-                targetSize = Size(55.5, 58.5);  // body 的标准尺寸
+                targetSize = Size(55.5, 65.5);  // body 的标准尺寸
             }
             else if (lowerFileName.find("head") != std::string::npos) {
                 // targetSize = Size(84, 82);   // head 的标准尺寸

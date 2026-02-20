@@ -87,9 +87,9 @@ int GameManager::BackChoise = 0;
 // 或向左、向下偏移
 // Vec2 GameManager::HeadPositionOffset = Vec2(-2, -5);
 
-Vec2 GameManager::HeadPositionOffset = Vec2(-18, -20);
+Vec2 GameManager::HeadPositionOffset = Vec2(-21, -15);
 Vec2 GameManager::BodyPositionOffset = Vec2(0, -35);
-Vec2 GameManager::HandPositionOffset = Vec2(-14, -25);
+Vec2 GameManager::HandPositionOffset = Vec2(-14, -30);
 Vec2 GameManager::FeetPositionOffset = Vec2(10, 4);
 
 std::vector<std::string> GameManager::BackChoises = {
